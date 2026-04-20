@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>每日灵感</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 24px;
+      padding: 40px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+      text-align: center;
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .time {
+      font-size: 64px;
+      font-weight: 200;
+      color: #333;
+      letter-spacing: -2px;
+      margin-bottom: 8px;
+    }
+
+    .date {
+      font-size: 16px;
+      color: #888;
+      margin-bottom: 32px;
+    }
+
+    .quote-box {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .quote {
+      font-size: 20px;
+      color: white;
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    .author {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: 16px;
+    }
+
+    .btn {
+      background: #333;
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .btn:hover {
+      background: #555;
+      transform: scale(1.05);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .footer {
+      margin-top: 24px;
+      font-size: 13px;
+      color: #aaa;
+    }
+    .carousel-container {
+      width: 100%;
+      height: 300px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .carousel {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+    }
+
+    .slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      border-radius: 16px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .slide.active {
+      opacity: 1;
+    }
+
+    .shutter {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      z-index: 10;
+      pointer-events: none;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .panel {
+      flex: 1;
+      background: white;
+      transform-origin: center;
+    }
+
+    .shutter.transitioning .panel {
+      animation: shutterEffect 0.8s forwards;
+    }
+
+    .shutter.transitioning .panel:nth-child(1) { animation-delay: 0s; }
+    .shutter.transitioning .panel:nth-child(2) { animation-delay: 0.1s; }
+    .shutter.transitioning .panel:nth-child(3) { animation-delay: 0.2s; }
+    .shutter.transitioning .panel:nth-child(4) { animation-delay: 0.3s; }
+    .shutter.transitioning .panel:nth-child(5) { animation-delay: 0.4s; }
+
+    @keyframes shutterEffect {
+      0% { transform: scaleX(1); }
+      100% { transform: scaleX(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="time" id="time">00:00</div>
+    <div class="date" id="date">加载中...</div>
+    <div class="carousel-container">
+      <div class="carousel">
+        <div class="slide active" style="background-color: #4a6cf7;"></div>
+        <div class="slide" style="background-color: #6c5ce7;"></div>
+        <div class="slide" style="background-color: #00cec9;"></div>
+        <div class="slide" style="background-color: #fd79a8;"></div>
+      </div>
+      <div class="shutter">
+        <div class="panel"></div>
+        <div class="panel"></div>
+        <div class="panel"></div>
+        <div class="panel"></div>
+        <div class="panel"></div>
+      </div>
+    </div>
+
+    <div class="quote-box">
+      <div class="quote" id="quote">"生活不是等待暴风雨过去，而是学会在雨中跳舞。"</div>
+      <div class="author" id="author">— 维维安·格林</div>
+    </div>
+
+    <button class="btn" onclick="newQuote()">换一条灵感</button>
+
+    <div class="footer">点击按钮获取新灵感</div>
+  </div>
+
+  <script>
+    const quotes = [
+      { text: "生活不是等待暴风雨过去，而是学会在雨中跳舞。", author: "维维安·格林" },
+      { text: "成功不是终点，失败也不是终结，勇气才是继续前进的动力。", author: "温斯顿·丘吉尔" },
+      { text: "你永远不会知道自己有多坚强，直到坚强成为唯一的选择。", author: "鲍勃·马利" },
+      { text: "每一个不曾起舞的日子，都是对生命的辜负。", author: "尼采" },
+      { text: "世界上只有一种真正的英雄主义，那就是认清生活真相后依然热爱生活。", author: "罗曼·罗兰" },
+      { text: "把每一天当作生命的最后一天来过，终有一天你会发现这是正确的。", author: "史蒂夫·乔布斯" },
+      { text: "千里之行，始于足下。", author: "老子" },
+      { text: "不要因为走得太远，而忘记为什么出发。", author: "纪伯伦" },
+      { text: "生命中最美好的事情都是免费的，第二美好的则非常昂贵。", author: "可可·香奈儿" },
+      { text: "种一棵树最好的时间是二十年前，其次是现在。", author: "中国谚语" }
+    ];
+
+    function updateTime() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('time').textContent = `${hours}:${minutes}`;
+
+      const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
+      document.getElementById('date').textContent = now.toLocaleDateString('zh-CN', options);
+    }
+
+    function newQuote() {
+      const randomIndex = Math.floor(Math.random() * quotes.length);
+      const quote = quotes[randomIndex];
+
+      const quoteEl = document.getElementById('quote');
+      const authorEl = document.getElementById('author');
+
+      quoteEl.style.opacity = 0;
+      authorEl.style.opacity = 0;
+
+      setTimeout(() => {
+        quoteEl.textContent = `"${quote.text}"`;
+        authorEl.textContent = `— ${quote.author}`;
+        quoteEl.style.opacity = 1;
+        authorEl.style.opacity = 0.8;
+      }, 300);
+    }
+
+    // Initialize
+    updateTime();
+    setInterval(updateTime, 1000);
+
+    // Add transition for quote
+    document.getElementById('quote').style.transition = 'opacity 0.3s ease';
+    document.getElementById('author').style.transition = 'opacity 0.3s ease';
+
+    // 百叶窗轮播图
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const shutter = document.querySelector('.shutter');
+
+    function nextSlide() {
+      shutter.classList.add('transitioning');
+      setTimeout(() => {
+        slides[currentSlide].classList.remove('active');
+        currentSlide = (currentSlide + 1) % slides.length;
+        slides[currentSlide].classList.add('active');
+        shutter.classList.remove('transitioning');
+      }, 800);
+    }
+
+    if (slides.length > 0) {
+      slides[currentSlide].classList.add('active');
+    }
+    setInterval(nextSlide, 5000);
+  </script>
+</body>
+</html>
